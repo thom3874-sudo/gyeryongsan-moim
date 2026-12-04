@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>계룡산 모임 — 운영자 강화도령 | 지역 문화·역사 답사 커뮤니티</title>
+  <meta
+    name="description"
+    content="계룡산(鷄龍山)의 역사와 문화, 대전 8경과 계족산 황톳길, 그리고 사람 이야기가 만나는 곳. 운영자 강화도령과 함께하는 지역 문화·역사 답사 및 친목 모임 공식 페이지입니다."
+  />
+  <meta property="og:title" content="계룡산 모임 — 운영자 강화도령" />
+  <meta
+    property="og:description"
+    content="계룡산 자락의 역사와 문화를 함께 답사하고 따뜻한 친목을 나누는 커뮤니티"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-gyeryongsan.jpg" />
+
+  <!-- Fonts: Noto Serif KR + Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <!-- 상단 스크롤 진행 바 -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 상단 내비게이션 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="계룡산 모임 홈으로">
+        <span class="brand-logo-title">계룡산 모임</span>
+        <span class="brand-logo-sub">BY 강화도령</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#about">모임 소개</a>
+        <a href="#activities">주요 활동</a>
+        <a href="#gallery">명소 화보</a>
+        <a href="#channels">채널 모음</a>
+        <a href="#join">참여 안내</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#channels"
+          class="btn btn-kakao-sm"
+          data-channel="kakao"
+          aria-label="카카오톡 오픈채팅 바로가기"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.16.58-.59 2.12-.68 2.46-.11.42.15.41.32.3.13-.09 2.11-1.43 2.96-2.01.89.14 1.82.22 2.78.22 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+          </svg>
+          <span>오픈채팅</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드로어 메뉴 -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">모임 소개</a>
+        <a href="#activities" class="mobile-nav-link">주요 활동</a>
+        <a href="#gallery" class="mobile-nav-link">명소 화보</a>
+        <a href="#channels" class="mobile-nav-link">공식 채널 모음</a>
+        <a href="#join" class="mobile-nav-link">참여 안내 &amp; FAQ</a>
+        <a href="#channels" class="btn btn-kakao btn-full" data-channel="kakao">
+          카카오톡 오픈채팅 참여하기
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 시네마틱 풀스크린 히어로 섹션 -->
+    <section class="hero-cinematic" id="heroSection">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img
+          src="assets/hero-gyeryongsan.jpg"
+          alt=""
+          class="hero-bg-img"
+          id="heroBgImg"
+          loading="eager"
+        />
+        <div class="hero-mist hero-mist-1"></div>
+        <div class="hero-mist hero-mist-2"></div>
+        <div class="hero-mist hero-mist-3"></div>
+        <div class="hero-overlay"></div>
+        <canvas class="hero-particles" id="heroParticles"></canvas>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="hero-pill hero-anim anim-1">
+            <span class="pill-dot" aria-hidden="true"></span>
+            GYERYONGSAN &amp; DAEJEON HERITAGE COMMUNITY
+          </p>
+          <h1 class="hero-title hero-anim anim-2">
+            계룡산의 역사와<br />
+            <span class="hero-highlight">사람 이야기</span>가 머무는 곳
+          </h1>
+          <p class="hero-desc hero-anim anim-3">
+            운영자 <strong>강화도령</strong>과 함께 계룡산 자락의 천 년 고찰과 대전 8경·황톳길을 걷고,<br class="desktop-br" />
+            따뜻한 차 한 잔과 함께 지역의 역사와 정을 나누는 품격 있는 문화 커뮤니티입니다.
+          </p>
+
+          <div class="hero-cta hero-anim anim-4">
+            <a href="#channels" class="btn btn-kakao btn-lg btn-glow" data-channel="kakao">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.16.58-.59 2.12-.68 2.46-.11.42.15.41.32.3.13-.09 2.11-1.43 2.96-2.01.89.14 1.82.22 2.78.22 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+              </svg>
+              카카오톡 오픈채팅 참여하기
+            </a>
+            <a href="#gallery" class="btn btn-glass btn-lg">명소 화보 둘러보기</a>
+          </div>
+        </div>
+
+        <!-- 히어로 하단 글래스 하이라이트 리본 -->
+        <div class="hero-ribbon hero-anim anim-5">
+          <div class="ribbon-item">
+            <span class="ribbon-label">역사 답사</span>
+            <strong class="ribbon-value">계룡산 · 대전 8경</strong>
+          </div>
+          <div class="ribbon-divider" aria-hidden="true"></div>
+          <div class="ribbon-item">
+            <span class="ribbon-label">맨발 힐링</span>
+            <strong class="ribbon-value">계족산 14.5km 황톳길</strong>
+          </div>
+          <div class="ribbon-divider" aria-hidden="true"></div>
+          <div class="ribbon-item">
+            <span class="ribbon-label">충청 권역</span>
+            <strong class="ribbon-value">청남대 · 뿌리공원</strong>
+          </div>
+          <div class="ribbon-divider" aria-hidden="true"></div>
+          <div class="ribbon-item">
+            <span class="ribbon-label">지역 상생</span>
+            <strong class="ribbon-value">대표 찻집 차담회</strong>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="아래로 스크롤">
+        <span>SCROLL</span>
+        <i class="scroll-line" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- 2. 모임 소개 & 운영자 인사말 -->
+    <section class="section section-alt ambient-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-header fade-up">
+            <p class="section-label">01 / ABOUT US</p>
+            <h2 class="section-title">
+              발걸음이 닿는 곳마다<br />
+              역사가 이야기가 됩니다
+            </h2>
+            <p class="section-lead">
+              바쁜 일상에서 잠시 걸음을 늦추고, 계룡산이 품은 천 년의 이야기와 좋은 인연을 함께 만나 보세요.
+            </p>
+            <div class="about-mini-quote">
+              <span>대전 · 세종 · 공주 · 계룡 · 대청호</span>
+              <small>천 년의 서사와 사계절의 숲길을 걷는 사람들</small>
+            </div>
+          </div>
+
+          <div class="host-card fade-up">
+            <div class="host-card-header">
+              <div class="host-badge">운영자 인사말</div>
+              <div class="korean-seal" aria-hidden="true">鷄龍<br />山人</div>
+            </div>
+            <blockquote class="host-quote">
+              <p>안녕하세요, 계룡산 모임 운영자 <strong>강화도령</strong>입니다.</p>
+              <p>계룡산(鷄龍山)은 단순한 산이 아니라 수많은 역사와 전설, 사람들의 염원이 겹겹이 쌓인 살아 있는 박물관입니다. 조선 건국 초 태조 이성계가 새 도읍지로 삼으려 신도안(新都內)에 터를 닦았던 역사부터, 예언서 <strong>『정감록(鄭鑑錄)』</strong>에서 난세를 피해 새로운 세상이 열리는 영산(靈山)으로 손꼽히며 숱한 이들이 꿈을 품고 찾아들었던 이야기까지, 봉우리와 골짜기마다 깊은 서사가 깃들어 있습니다.</p>
+              <p>동학사·갑사·신원사 같은 천 년 고찰과 중악단의 흔적, 혼자 걸으면 지나치기 쉬운 돌담 하나와 옛길 한 자락의 이야기를 좋은 분들과 함께 나누고 싶어 이 모임을 열었습니다. 역사를 잘 모르셔도, 처음 혼자 오셔도 괜찮습니다. 편안한 마음으로 오셔서 함께 걷고, 보고, 웃으며 따뜻한 추억을 만들어 가시길 바랍니다.</p>
+            </blockquote>
+            <div class="host-signature">
+              <span class="signature-role">계룡산 모임 운영자</span>
+              <span class="signature-name">강화도령 드림</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars-grid fade-up">
+          <article class="pillar-item">
+            <span class="pillar-num">01</span>
+            <h3>부담 없는 따뜻한 친목</h3>
+            <p>처음 오시는 분도 금세 어울릴 수 있도록 서로 존중하고 배려하는 편안한 분위기를 지킵니다.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-num">02</span>
+            <h3>깊이 있는 현장 답사</h3>
+            <p>동학사·갑사·신원사 등 계룡산 권역의 문화유산은 물론, 보문산·대청호·장태산 등 <strong>대전 8경</strong>과 <strong>청남대</strong>·인근 명소, 숨은 옛길을 알기 쉬운 해설과 함께 탐방합니다.</p>
+          </article>
+          <article class="pillar-item">
+            <span class="pillar-num">03</span>
+            <h3>함께 남기는 기록</h3>
+            <p>답사 현장의 풍경과 이야기를 사진·글·영상으로 남기며, 미처 담지 못한 사실이나 소중한 기록을 보내 주시면 여러 채널을 통해 함께 공유합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 주요 활동 (포토 비주얼 카드) -->
+    <section class="section" id="activities">
+      <div class="container">
+        <div class="section-head fade-up">
+          <p class="section-label">02 / ACTIVITIES</p>
+          <h2 class="section-title">계룡산 모임에서 함께하는 시간</h2>
+          <p class="section-lead">
+            무리한 산행보다는 역사와 자연, 사람 사이의 대화를 천천히 음미하는 프로그램으로 운영합니다.
+          </p>
+        </div>
+
+        <div class="activity-grid">
+          <article class="activity-card fade-up">
+            <div class="activity-media">
+              <img
+                src="assets/activity-heritage.jpg"
+                alt="황금빛 노을이 물든 계룡산 권역 고찰과 전통 돌담길"
+                loading="lazy"
+              />
+              <span class="activity-media-tag">역사 · 문화</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-index">ACTIVITY 01</span>
+              <h3>지역 역사·문화 현장 답사</h3>
+              <p>
+                계룡산 자락의 유서 깊은 사찰과 향교·고택은 물론, 보문산·대청호·장태산 등 <strong>대전 8경</strong>, 효(孝) 문화의 상징인 <strong>뿌리공원</strong>, 대청호반의 옛 대통령 별장 <strong>청남대</strong>까지 찾아가 현장의 숨결을 느끼고 숨은 역사 이야기를 나눕니다.
+              </p>
+              <ul class="activity-points">
+                <li>동학사·갑사·신원사 등 계룡산 대표 문화권 탐방</li>
+                <li>대전 8경·뿌리공원·청남대 등 충청 권역 명소 및 옛길 해설</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="activity-card fade-up">
+            <div class="activity-media">
+              <img
+                src="assets/activity-hwangtotgil.jpg"
+                alt="햇살이 비추는 계족산 14.5km 붉은 황톳길 숲속 산책로"
+                loading="lazy"
+              />
+              <span class="activity-media-tag">둘레길 · 황톳길</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-index">ACTIVITY 02</span>
+              <h3>계룡산 둘레길 &amp; 황톳길 힐링 산책</h3>
+              <p>
+                전국적인 맨발 걷기 명소인 <strong>계족산 황톳길(14.5km 붉은 황토 숲길)</strong>에서 자연의 기운을 온몸으로 느끼고, <strong>계룡산 수통골·동학사 둘레길</strong>, 호국의 숨결이 깃든 <strong>국립대전현충원 보훈둘레길</strong>, <strong>대청호 오백리길</strong>까지 누구나 걷기 좋은 명품 숲길을 함께 걷습니다.
+              </p>
+              <ul class="activity-points">
+                <li>전국 대표 맨발 힐링 코스 <strong>계족산 황톳길</strong> 숲속 걷기</li>
+                <li>계룡산 수통골·현충원 보훈둘레길·대청호 오백리길 탐방</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="activity-card fade-up">
+            <div class="activity-media">
+              <img
+                src="assets/activity-teahouse.jpg"
+                alt="전통 한옥 창가에서 따뜻한 차를 나누는 찻집 풍경"
+                loading="lazy"
+              />
+              <span class="activity-media-tag">차담 · 지역 상생</span>
+            </div>
+            <div class="activity-body">
+              <span class="activity-index">ACTIVITY 03</span>
+              <h3>차담회 &amp; 지역 대표 찻집 상생</h3>
+              <p>
+                답사를 마친 뒤 계룡산·대전 권역의 품격 있는 <strong>대표 찻집과 지역 맛집</strong>에 둘러앉아 오늘 본 풍경과 서로의 일상을 나눕니다. 모임과 뜻을 함께하는 지역 명가를 소개하고, 제휴 협찬을 통해 건강한 모임 운영을 함께 이어 갑니다.
+              </p>
+              <ul class="activity-points">
+                <li>답사 후 계룡산·대전 권역 대표 찻집 차담 및 맛집 탐방</li>
+                <li>지역 대표 찻집·명가 제휴 소개 및 운영 후원 문의 환영</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 다크 시네마틱 명소 화보 갤러리 (NEW) -->
+    <section class="section section-dark" id="gallery">
+      <div class="container">
+        <div class="section-head section-head-dark fade-up">
+          <p class="section-label">03 / SCENIC GALLERY</p>
+          <h2 class="section-title">우리가 함께 걷고 마주할 풍경들</h2>
+          <p class="section-lead">
+            사진을 누르시면 크게 감상하실 수 있습니다. 계룡산의 새벽 안개부터 대청호의 노을, 붉은 황톳길과 한옥 찻집의 온기까지 사계절의 여정을 미리 만나 보세요.
+          </p>
+        </div>
+
+        <div class="bento-gallery fade-up">
+          <button
+            type="button"
+            class="gallery-tile tile-wide"
+            data-lightbox-src="assets/gallery-daecheongho.jpg"
+            data-lightbox-title="대청호 &amp; 청남대 호반"
+            data-lightbox-desc="황금빛 노을이 비추는 대청호반과 옛 대통령 별장 청남대의 고즈넉한 절경"
+          >
+            <img src="assets/gallery-daecheongho.jpg" alt="대청호와 청남대 호반의 황금빛 노을 풍경" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">충청 권역 명소</span>
+              <h3>대청호 &amp; 청남대 호반</h3>
+              <p>물안개와 저녁 노을이 머무는 호숫가 역사 산책</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile"
+            data-lightbox-src="assets/activity-hwangtotgil.jpg"
+            data-lightbox-title="계족산 14.5km 황톳길"
+            data-lightbox-desc="전국적인 맨발 걷기 힐링 명소, 숲속을 따라 이어지는 부드러운 붉은 황톳길"
+          >
+            <img src="assets/activity-hwangtotgil.jpg" alt="햇살 가득한 계족산 황톳길" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">맨발 힐링</span>
+              <h3>계족산 14.5km 황톳길</h3>
+              <p>맨발로 흙의 온기를 느끼는 숲속 치유</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile"
+            data-lightbox-src="assets/activity-heritage.jpg"
+            data-lightbox-title="계룡산 천 년 고찰 답사"
+            data-lightbox-desc="동학사·갑사·신원사의 고즈넉한 처마와 돌담길에 서린 천 년의 역사"
+          >
+            <img src="assets/activity-heritage.jpg" alt="계룡산 천 년 고찰과 돌담길" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">역사 · 문화</span>
+              <h3>천 년 고찰과 옛길</h3>
+              <p>신도안과 정감록의 서사가 살아 숨 쉬는 현장</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile tile-wide"
+            data-lightbox-src="assets/activity-teahouse.jpg"
+            data-lightbox-title="전통 한옥 찻집 차담회"
+            data-lightbox-desc="답사 후 지역 대표 찻집에 둘러앉아 따뜻한 차 한 잔과 함께 나누는 사람 이야기"
+          >
+            <img src="assets/activity-teahouse.jpg" alt="전통 한옥 찻집의 따뜻한 차담회" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">지역 대표 찻집 상생</span>
+              <h3>전통 한옥 찻집 차담회</h3>
+              <p>풍경의 여운을 따뜻한 차 한 잔에 담아 나누는 시간</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile tile-wide"
+            data-lightbox-src="assets/gallery-expo.jpg"
+            data-lightbox-title="대전 엑스포 과학공원"
+            data-lightbox-desc="한빛탑과 엑스포다리가 갑천 물결 위에 빛나는 대전 8경의 상징적인 야경 명소"
+          >
+            <img src="assets/gallery-expo.jpg" alt="한빛탑과 엑스포다리가 어우러진 대전 엑스포 과학공원 야경" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">대전 8경 · 야경 명소</span>
+              <h3>엑스포 과학공원</h3>
+              <p>한빛탑과 엑스포다리가 수놓는 갑천의 황혼과 야경</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-tile"
+            data-lightbox-src="assets/gallery-ppuripark.jpg"
+            data-lightbox-title="대전 뿌리공원"
+            data-lightbox-desc="유등천을 따라 성씨 유래 조형물과 정자가 어우러진 효(孝) 문화 체험 명소"
+          >
+            <img src="assets/gallery-ppuripark.jpg" alt="유등천과 성씨 조형물이 어우러진 대전 뿌리공원 풍경" loading="lazy" />
+            <div class="tile-overlay">
+              <span class="tile-tag">효(孝) · 성씨 문화</span>
+              <h3>대전 뿌리공원</h3>
+              <p>나의 뿌리와 성씨의 역사를 되새기는 유등천 힐링 공원</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 공식 채널 허브 -->
+    <section class="section section-alt" id="channels">
+      <div class="container">
+        <div class="section-head fade-up">
+          <p class="section-label">04 / CHANNEL HUB</p>
+          <h2 class="section-title">계룡산 모임 공식 채널 한눈에 보기</h2>
+          <p class="section-lead">
+            모임 일정 안내부터 답사 영상·후기까지, 계룡산 모임의 모든 소식을 이곳에서 바로 만나실 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 대표 강조 카드: 카카오톡 오픈채팅 -->
+        <div class="featured-channel fade-up">
+          <div class="featured-aura" aria-hidden="true"></div>
+          <div class="featured-channel-info">
+            <span class="featured-badge">대표 소통 창구 · 가입 &amp; 제휴 문의</span>
+            <h3>카카오톡 오픈채팅</h3>
+            <p>
+              정기 답사 일정 공지, 신규 회원 인사, 모임 및 지역 대표 찻집 제휴 문의가 가장 빠르게 이루어지는 공식 채팅방입니다.
+              관심 있는 분이라면 부담 없이 입장해 인사 남겨 주세요.
+            </p>
+          </div>
+          <div class="featured-channel-action">
+            <a href="#" class="btn btn-kakao btn-lg btn-glow" data-channel="kakao">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.16.58-.59 2.12-.68 2.46-.11.42.15.41.32.3.13-.09 2.11-1.43 2.96-2.01.89.14 1.82.22 2.78.22 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+              </svg>
+              오픈채팅 바로 입장하기
+            </a>
+            <span class="action-hint">모바일에서 터치하면 카카오톡으로 바로 연결됩니다</span>
+          </div>
+        </div>
+
+        <!-- 보조 채널 그리드 -->
+        <div class="channel-grid fade-up">
+          <a href="#" class="channel-card" data-channel="youtube">
+            <div class="channel-card-top">
+              <div class="channel-icon channel-icon-yt" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3.01 3.01 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.01 3.01 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.01 3.01 0 0 0 2.12-2.13c.5-1.88.5-5.8.5-5.8s0-3.92-.5-5.8zM9.6 15.57V8.43L15.82 12l-6.22 3.57z"/>
+                </svg>
+              </div>
+              <span class="channel-status" data-status="youtube">연결 준비 중</span>
+            </div>
+            <h4>유튜브 (YouTube)</h4>
+            <p>계룡산 답사 현장 스케치와 역사 이야기 영상을 생생하게 만나 보세요.</p>
+            <span class="channel-link-text">채널 바로가기 &rarr;</span>
+          </a>
+
+          <a href="#" class="channel-card" data-channel="blog">
+            <div class="channel-card-top">
+              <div class="channel-icon channel-icon-blog" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 4v8h2.5v-4.2L13.2 16H16V8h-2.5v4.2L9.8 8H7z"/>
+                </svg>
+              </div>
+              <span class="channel-status" data-status="blog">연결 준비 중</span>
+            </div>
+            <h4>네이버 블로그</h4>
+            <p>정기 답사 후기, 계룡산 유적지 자료와 강화도령의 기록을 모아 둡니다.</p>
+            <span class="channel-link-text">블로그 보기 &rarr;</span>
+          </a>
+
+          <a href="#" class="channel-card" data-channel="instagram">
+            <div class="channel-card-top">
+              <div class="channel-icon channel-icon-ig" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <span class="channel-status" data-status="instagram">연결 준비 중</span>
+            </div>
+            <h4>인스타그램 / 사진첩</h4>
+            <p>계룡산의 사계절 풍경과 모임의 따뜻한 순간들을 사진으로 기록합니다.</p>
+            <span class="channel-link-text">사진첩 보기 &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 참여 안내 & FAQ -->
+    <section class="section" id="join">
+      <div class="container">
+        <div class="section-head fade-up">
+          <p class="section-label">05 / HOW TO JOIN</p>
+          <h2 class="section-title">처음 오시는 분을 위한 참여 안내</h2>
+          <p class="section-lead">복잡한 절차 없이 세 단계로 가볍게 함께하실 수 있습니다.</p>
+        </div>
+
+        <ol class="steps-grid fade-up">
+          <li class="step-card">
+            <span class="step-watermark" aria-hidden="true">01</span>
+            <span class="step-num">STEP 01</span>
+            <h3>오픈채팅 입장</h3>
+            <p>상단 또는 채널 모음의 카카오톡 오픈채팅 버튼을 눌러 모임방에 입장합니다.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-watermark" aria-hidden="true">02</span>
+            <span class="step-num">STEP 02</span>
+            <h3>가벼운 첫인사</h3>
+            <p>방에 들어오셔서 간단한 닉네임과 거주 지역, 관심사를 짧게 인사해 주세요.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-watermark" aria-hidden="true">03</span>
+            <span class="step-num">STEP 03</span>
+            <h3>정기 답사 참여</h3>
+            <p>공지되는 일정 중 편한 날짜를 골라 신청하시면 현장에서 반갑게 맞이해 드립니다.</p>
+          </li>
+        </ol>
+
+        <!-- 자주 묻는 질문 -->
+        <div class="faq-wrapper fade-up">
+          <h3 class="faq-title">자주 묻는 질문 (FAQ)</h3>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>혼자 참여해도 어색하지 않을까요?</summary>
+              <p>
+                물론입니다! 대부분의 회원분들이 처음에는 혼자 오셔서 시작하셨습니다. 운영자 강화도령이 첫 모임에서 자연스럽게 인사 나누실 수 있도록 세심하게 챙겨 드립니다.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>등산을 잘 못해도 함께할 수 있나요?</summary>
+              <p>
+                네, 가능합니다. 계룡산 모임은 험한 정상 등반보다는 사찰·유적지 답사와 계족산 황톳길·현충원 보훈둘레길 등 완만한 숲길 산책, 문화 교류가 중심입니다. 편한 운동화나 트레킹화만 준비하시면 충분합니다.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>참여 비용이나 회비가 따로 있나요?</summary>
+              <p>
+                별도의 가입비는 없으며, 정기 답사 시 식사·차담 등 실제 발생하는 비용만 현장에서 투명하게 나누어 부담(N분의 1)합니다. 자세한 안내는 오픈채팅 공지에서 확인하실 수 있습니다.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">계룡산 모임</p>
+        <p class="footer-meta">운영자 강화도령 · 지역 문화·역사·답사 및 친목 커뮤니티</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">모임 소개</a>
+        <a href="#activities">주요 활동</a>
+        <a href="#gallery">명소 화보</a>
+        <a href="#channels">채널 모음</a>
+        <a href="#top" class="back-to-top">맨 위로 &uarr;</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 계룡산 모임 (운영자 강화도령). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 명소 화보 라이트박스 모달 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="닫기">&times;</button>
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- 토스트 알림 (준비 중 링크 안내) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
